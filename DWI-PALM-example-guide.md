@@ -279,10 +279,10 @@ sed '1s:^:dwi,loneliness,index,source_mask,cluster_approach,stat,ptype,dwi_m,con
 ### fsleyes rendering
 ```bash
 # might need to run on a system without needing x-forwarding
-find /study/midus3/processed_data/loneliness_DWI/palm/ -regex '.*/visualization/cc_C_mni/.*_cc_C[0-9]+_in_mni\.nii\.gz' | \
+find /study/midus3/processed_data/loneliness_DWI/palm/ -regex '.*/visualization/cc_C_mni/.*_cc_C[0-9]+_in_mni\.nii\.gz \| .*/visualization/cc_mni/.*cc_in_mni\.nii\.gz' | \
 parallel -k -j1 --plus --dry-run --rpl '{o} s:(.*visualization/).*:\1fsleyes:' '
 mkdir -p {o}
-~/CHMProjects/MIDUSProject/visualize_tbss_clusters.sh {} {o}'
+visualize_tbss_clusters.sh {} {o}'
 ```
 ## saving palm results csv in R
 ```r
