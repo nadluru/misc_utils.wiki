@@ -142,7 +142,9 @@ read_sav('Y:/midus3/processed_data/loneliness_DWI/data/M3_P5_Loneliness_processe
 ## running palm in bash
 ### convert the design and contrast matrices to be compatible with palm
 ```bash
-parallel --bar Text2Vest {} {.}.fslready ::: /study/midus3/processed_data/loneliness_DWI/model_contrast_matrices/*.txt
+parallel -k '
+parallel --bar --rpl '\''{p} s:.txt::'\'' -I // Text2Vest // {p}.{2} ::: /study/midus3/processed_data/loneliness_DWI/model_contrast_matrices/*_{1}.txt
+' ::: model contrast :::+ mat con
 ```
 ### generating condor dag file for submitting palm jobs
 ```bash
