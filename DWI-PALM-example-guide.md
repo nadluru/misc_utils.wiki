@@ -286,25 +286,85 @@ visualize_tbss_clusters.sh {} {o}'
 ```
 ## saving palm results csv in R
 ```r
-# dwi in clusters
-read.csv('Y:/midus3/processed_data/loneliness_DWI/palm/cluster_dwi_comprehensive.csv', na.strings = c('')) |> 
-  left_join(
-    # joining with cluster size information
-    read.csv('Y:/midus3/processed_data/loneliness_DWI/palm/clustersize_comprehensive.csv', na.strings = c(''))
-  ) |> 
-  left_join(
-    # joining with atlasquery information
-    read.csv('Y:/midus3/processed_data/loneliness_DWI/palm/cluster_fslatlases_comprehensive.csv')
-  ) |> 
-  left_join(
-  # joining with the loneliness csv
-    read_sav('Y:/midus3/processed_data/loneliness_DWI/data/M3_P5_Loneliness_processed_reduced_diffusion.sav') |> # View() # view the data at each step
-      mutate(across(
-        # remove the mean from the appropriate columns
-        # here everything else except MIDUSID
-        -c(MIDUSID),
-        ~ . - mean(., na.rm = T))) |> mutate(id = paste0('S', 1:n()))
-  ) |> 
-  write.csv(paste0('Y:/midus3/processed_data/loneliness_DWI/palm/palm_results_comprehensive.csv'), 
-            row.names = F, quote = F)
+# data frame for cross-product with measures for npc_fisher based clusters
+list(data.frame(dwi = c(rep('dti', 3), 
+                        rep('dki', 2), 
+                        rep('noddi', 3), 
+                        rep('wmti', 4))) |> 
+       group_by(dwi) |> 
+       mutate(dwi_m = paste0('m', row_number()), 
+              stat = 'npc_fisher')) |>
+  map2('Y:/midus3/processed_data/loneliness_DWI/', ~ 
+         ..2 |> # ..2 refers to the second argument passed to map2 which is the path above
+         (\(.) # ..2 is from now on referred to using . for simplicity of presentation
+                 # reading the dwi in clusters
+                 read.csv(paste0(., 
+                                 'cluster_dwi_comprehensive.csv'), 
+                          na.strings = c('')) |> 
+                   # inputting m1, m2, m3, m4 for npc_fisher rows
+                   mutate(dwi_m = 
+                            case_when(
+                              str_detect(dwi_m_name, 'fa|csf|mk|awf') ~ 'm1',
+                              str_detect(dwi_m_name, 'md|ndi|rk|eas_de_perp') ~ 'm2',
+                              str_detect(dwi_m_name, 'rd|odi|eas_tort') ~ 'm3',
+                              str_detect(dwi_m_name, 'ias_da') ~ 'm4')) |>
+                   left_join(
+                     # reading the cluster size info
+                     read.csv(paste0(., 'clustersize_comprehensive.csv'), 
+                              na.strings = c('')) |> 
+                       (\(.)
+                        ..1 |> # ..1 is the data frame created at the beginning the monad
+                          right_join(
+                            . |> 
+                              filter(stat == 'npc_fisher') |> 
+                              select(-dwi_m)) |>
+                          bind_rows(. |> 
+                                      filter(stat != 'npc_fisher'))
+                        )()
+                     ) |> 
+                   left_join(
+                     # reading the atlas query info
+                     read.csv(paste0(., 'cluster_fslatlases_comprehensive.csv')) |> 
+                       (\(.)
+                        ..1 |> # ..1 is the data frame created at the beginning the monad
+                          right_join(
+                            . |> 
+                              filter(stat == 'npc_fisher') |> 
+                              select(-dwi_m)) |>
+                          bind_rows(. |> filter(stat != 'npc_fisher'))
+                        )() |> 
+                       group_by(across(-c(regionname, probability))) |> 
+                       arrange(probability |> desc()) |> 
+                       filter(row_number() == 1)) |> 
+                   # joining with the loneliness csv
+                   left_join(
+                     read_sav(paste0(., 
+                                     'M3_P5_Loneliness_processed_reduced_diffusion.sav')) |> 
+                       mutate(across(
+                         # remove the mean from the appropriate columns
+                         # here everything else except MIDUSID
+                         -c(MIDUSID),
+                         ~ . - mean(., na.rm = T))) |> 
+                       mutate(id = paste0('S', 1:n()))
+                     ) |> 
+                   (\(.)
+                    {
+                      # writing the output without npc_fisher stats
+                      . |> 
+                        filter(stat != 'npc_fisher') |> 
+                        write.csv(paste0(., 
+                                         'palm_results_comprehensive_sans_npc_fisher.csv'), 
+                                  row.names = F, 
+                                  quote = F)
+                      # writing the output with npc_fisher stats
+                      . |> 
+                        filter(stat == 'npc_fisher') |> 
+                        write.csv(paste0(., 
+                                         'palm_results_comprehensive_npc_fisher.csv'), 
+                                  row.names = F, 
+                                  quote = F)
+                      }
+                    )()
+                 )()
+  )
 ```
