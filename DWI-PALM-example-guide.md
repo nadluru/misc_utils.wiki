@@ -229,8 +229,7 @@ sed 's:" "::g;1s:^:id,cluster,median,dwi_m_name,dwi,loneliness,index,source_mask
 parallel --bar --plus 'seq -f "%02g" 1 $(fslstats {1} -R | awk '\''{print int($2)}'\'') | \
 parallel -I // --bar "
 fslmaths {1} -thr // -uthr // {1..}_C//"' \
-::: /study/midus3/processed_data/loneliness_DWI/palm/*/visualization/*cc.nii.gz \
-::: /study/midus3/processed_data/dmri_transformations/sharp_averages/average_fa.nii.gz
+::: /study/midus3/processed_data/loneliness_DWI/palm/*/visualization/*cc.nii.gz
 ```
 ### warping cc_C[0-9]+ to mni with integer valued interpolation
 ```bash
