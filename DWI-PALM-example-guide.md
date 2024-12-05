@@ -373,3 +373,18 @@ list(data.frame(dwi = c(rep('dti', 3),
                  )()
   )
 ```
+# output file naming
+- The clusters are selected to have at least 500 voxels.
+- The output PDF files are organized in subfolders named exactly as the `dwi ~ affect` models. Within each of those model folders there are corrected `fwep` and uncorrected `uncp` subfolders. The PDF files themselves are named as follows.
+
+
+- `dwi-model_affect_model-index_source-mask_cluster-approach_stat-type_pvalue-type_dwi-measure-index_contrast_thr_in_mni_dwi-measurename(s)_fill.pdf`
+   - `dwi-model` $\in$ `{dti, dki, noddi, wmti}`
+   - `affect_model-index` is the independent affect variable and the model index
+   - `source-mask` $\in$ `{skeleton, amygdala, hippocampus}`
+   - `cluster-approach` $\in$ `{tfce, vox}`
+   - `stat-type` $\in$ `{tstat, npc_fisher}`
+   - `pvalue-type` $\in$ `{fwep, uncp}`
+   - `dwi-measure-index` $\in$ `{m1, m2, m3, etc.}`
+   - `contrast` $\in$ `{c1, c2}`
+   - `dwi-measurename(s)` $\in$ `{fa,md,mk,rk,ndi,odi, etc.}`
