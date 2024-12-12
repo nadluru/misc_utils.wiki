@@ -374,17 +374,26 @@ list(data.frame(dwi = c(rep('dti', 3),
   )
 ```
 # output file naming
-- The clusters are selected to have at least 500 voxels.
+- The clusters are in MNI space at 1 mm$^3$ isotropic voxel resolution.
+  - For the in-house example the exact location is /study/midus3/processed_data/dmri_transformations/palm_dwi_affect/visualization/stat_in_mni_maps
+- The clusters are selected to have at least 500 voxels for whole brain masks. No voxel count filter for amygdala and hippo masks.
 - The output PDF files are organized in subfolders named exactly as the `dwi ~ affect` models. Within each of those model folders there are corrected `fwep` and uncorrected `uncp` subfolders. The PDF files themselves are named as follows.
-
 
 - `dwi-model_affect_model-index_source-mask_cluster-approach_stat-type_pvalue-type_dwi-measure-index_contrast_thr_in_mni_dwi-measurename(s)_fill.pdf`
    - `dwi-model` $\in$ `{dti, dki, noddi, wmti}`
    - `affect_model-index` is the independent affect variable and the model index
-   - `source-mask` $\in$ `{skeleton, amygdala, hippocampus}`
+   - `source-mask` $\in$ `{white matter skeleton, amygdala, hippocampus}`
    - `cluster-approach` $\in$ `{tfce, vox}`
    - `stat-type` $\in$ `{tstat, npc_fisher}`
-   - `pvalue-type` $\in$ `{fwep, uncp}`
+   - `pvalue-type` $\in$ `{fwep, mfwep, uncp}`
+       - `mfwep` files show results that are modality specific but family-wise error corrected across measures
+       - contrast this with `npc_fisher` and `fwep` which show results that are across measures and family-wise error corrected across modalities
    - `dwi-measure-index` $\in$ `{m1, m2, m3, etc.}`
    - `contrast` $\in$ `{c1, c2}`
    - `dwi-measurename(s)` $\in$ `{fa,md,mk,rk,ndi,odi, etc.}`
+
+# conjunction visualization
+- In addition to visualizing results across measures within each diffusion model we can perform a conjunction visualization of the results across the diffusion models for each of the affect model of interest.
+- Exact location for the in-house analysis /study/midus3/processed_data/dmri_transformations/palm_dwi_affect/visualization/conjunction_in_mni
+- Naming conventions
+  - affect-{wm, gm}--affect_model--source-mask--cluster-approach--stat-type--pvalue-type--contrast_fill_conjunction.pdf
