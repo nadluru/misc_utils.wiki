@@ -377,7 +377,10 @@ list(data.frame(dwi = c(rep('dti', 3),
 - The clusters are in MNI space at 1 mm$^3$ isotropic voxel resolution.
   - For the in-house example the exact location is /study/midus3/processed_data/dmri_transformations/palm_dwi_affect/visualization/stat_in_mni_maps
 - The clusters are selected to have at least 500 voxels for whole brain masks. No voxel count filter for amygdala and hippo masks.
-- The output PDF files are organized in subfolders named exactly as the `dwi ~ affect` models. Within each of those model folders there are corrected `fwep` and uncorrected `uncp` subfolders. The PDF files themselves are named as follows.
+- The output PDF files are organized in subfolders named exactly as the `dwi ~ affect` models. Within each of those model folders there are corrected `fwep` and uncorrected `uncp` subfolders.
+- The PDF files show sagittal, coronal, axial views of the significant clusters in the bounding box spanning the full set of significant clusters.
+- The title also includes the model and statistical information and the number of voxels in the cluster/number of slices.
+-The PDF files themselves are named as follows.
 
 - `dwi-model_affect_model-index_source-mask_cluster-approach_stat-type_pvalue-type_dwi-measure-index_contrast_thr_in_mni_dwi-measurename(s)_fill.pdf`
    - `dwi-model` $\in$ `{dti, dki, noddi, wmti}`
@@ -392,7 +395,7 @@ list(data.frame(dwi = c(rep('dti', 3),
    - `contrast` $\in$ `{c1, c2}`
    - `dwi-measurename(s)` $\in$ `{fa,md,mk,rk,ndi,odi, etc.}`
 
-# conjunction visualization
+## conjunction visualization
 - In addition to visualizing results across measures within each diffusion model we can perform a conjunction visualization of the results across the diffusion models for each of the affect model of interest.
 - Exact location for the in-house analysis /study/midus3/processed_data/dmri_transformations/palm_dwi_affect/visualization/conjunction_in_mni
 - Naming conventions
