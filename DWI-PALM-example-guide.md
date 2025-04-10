@@ -400,3 +400,17 @@ list(data.frame(dwi = c(rep('dti', 3),
 - Exact location for the in-house analysis /study/midus3/processed_data/dmri_transformations/palm_dwi_affect/visualization/conjunction_in_mni
 - Naming conventions
   - affect-{wm, gm}--affect_model--source-mask--cluster-approach--stat-type--pvalue-type--contrast_fill_conjunction.pdf
+### combined plots for conjunction based results
+- base path /study/midus3/processed_data/dmri_transformations/palm_dwi_affect/visualization/stat_plots/conjunction/take2/combined_plots
+- Each of the subfolders in the (loneliness_wm, loneliness_gm, purpose_gm) is named based on the dwi ~ affect model.
+- The plots for different clusters are combined into single PDFs for each of the uncorrected pvalues (uncp), family wise error corrected pvalues (fwep), and the multivariate family wise error corrected pvalues (mfwep).
+- The plot filenames and the plots themselves are annotated with the following
+  - affect model
+  - source mask (white/gray matter skeleton, amygdala, hippocampus)
+  - cluster correction approach (tfce or vox)
+  - statistic type (npc_fisher or tstat)
+  - pvalue type (uncp, fwep, mfwep)
+  - dwi measure (measures from either dti, noddi, dki, wmti)
+  - cluster mask type (bin - binarized mask or bin_cc - connected components of the binarized mask)
+  - cluster label
+  - number of voxels in the cluster
